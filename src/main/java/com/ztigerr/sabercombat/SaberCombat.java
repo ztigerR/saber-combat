@@ -1,11 +1,14 @@
 package com.ztigerr.sabercombat;
 
 import net.fabricmc.api.ModInitializer;
-
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.CreativeModeTabs;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.ztigerr.sabercombat.item.ModItems;
 
 public class SaberCombat implements ModInitializer {
 	public static final String MOD_ID = "saber-combat";
@@ -22,6 +25,13 @@ public class SaberCombat implements ModInitializer {
 		// Proceed with mild caution.
 
 		LOGGER.info("Hello Fabric world!");
+		ModItems.registerModItems();
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(
+			output -> {
+				output.accept(ModItems.LIGHTSABER);
+			}
+		);
+		
 	}
 
 	public static Identifier id(String path) {
