@@ -28,7 +28,7 @@ public class SaberCombat implements ModInitializer {
 		ModItems.registerModItems();
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(
 			output -> {
-				output.accept(ModItems.LIGHTSABER);
+				output.accept(ModItems.PROTOTYPE_SABER);
 			}
 		);
 		

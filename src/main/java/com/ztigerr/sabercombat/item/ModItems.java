@@ -8,18 +8,23 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 
 public class ModItems {
-    public static final ResourceKey<Item> LIGHTSABER_KEY = ResourceKey.create(
+    // public static final ResourceKey<Item> LIGHTSABER_KEY = ResourceKey.create(
+    //     Registries.ITEM,
+    //     Identifier.parse("sabercombat:lightsaber")
+    // );
+
+    public static final ResourceKey<Item> PROTOTYPE_SABER_KEY = ResourceKey.create(
         Registries.ITEM,
-        Identifier.parse("sabercombat:lightsaber")
+        Identifier.parse("saber-combat:prototype_saber")
     );
 
-    public static final Item LIGHTSABER = registerItem("lightsaber");
+    public static final Item PROTOTYPE_SABER = registerItem("prototype_saber");
 
     private static Item registerItem(String name) {
         return Registry.register(
             BuiltInRegistries.ITEM,
-            LIGHTSABER_KEY,
-            new LightsaberItem(new Item.Properties().setId(LIGHTSABER_KEY))
+            PROTOTYPE_SABER_KEY,
+            new LightsaberItem(new Item.Properties().setId(PROTOTYPE_SABER_KEY))
         );
     }
 
